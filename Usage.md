@@ -43,4 +43,7 @@ speedView.setMediumSpeedPercent(75);
 ```
 
 ## support Right to Left
-if you want to add Right to Left language (like Arabic) just use `app:speedometerTextRightToLeft="true"` attribute in **XML**, and `setSpeedometerTextRightToLeft(true);` method in **code**.
+if you want to add Right to Left language (like Arabic) just use `app:speedometerTextRightToLeft="true"` attribute in **XML**, and `setSpeedometerTextRightToLeft(true)` method in **code**.<br>
+look at the text in this image:
+
+<img src="https://github.com/anastr/SpeedView/blob/master/images/usage/RightToLeft.png" width="25%" />
