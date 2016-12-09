@@ -9,3 +9,4 @@
  * [PointerSpeedometer](https://github.com/anastr/SpeedView/wiki/5.-PointerSpeedometer).
 * [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
 * [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
+* [Methods for all Speedometers](https://github.com/anastr/SpeedView/wiki/Methods-and-Attributes)
