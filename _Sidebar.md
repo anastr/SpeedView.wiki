@@ -1,4 +1,5 @@
-<img src="https://github.com/anastr/SpeedView/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="40%" />
+<img src="https://github.com/anastr/SpeedView/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="35%" />
+***
 
 * [Get Started](https://github.com/anastr/SpeedView/wiki/0.-Get-Started).
 * **Speedometers :**
