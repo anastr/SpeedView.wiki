@@ -29,12 +29,12 @@ TextNote note = new TextNote(getApplicationContext(), "Wait !")
 ```
 
 ## add Note for Limited Time
-if you want to add **Note** to apply on the Speedometer for _limited second_, you can use `speedometer.addNote(Note note, long showTimeMillisecond)` method, like so:
+if you want to add **Note** to apply on the Speedometer for _limited seconds_, you can use `speedometer.addNote(Note note, long showTimeMillisecond)` method, like so:
 ```java
 speedometer.addNote(yourNote, 5000);
 ```
 
-## remove All Notes
+## Remove All Notes
 Easy by simple Line:
 ```java
 speedometer.removeAllNotes();
