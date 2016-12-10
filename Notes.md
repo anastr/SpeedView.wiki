@@ -31,6 +31,7 @@ TextNote note = new TextNote(getApplicationContext(), "Wait !")
 ```
 
 ## add Note for Limited Time
+by Default, Note still `3 seconds` on speedometer then removed automatically.<br>
 if you want to add **Note** to apply on the Speedometer for _limited seconds_, you can use `speedometer.addNote(Note note, long showTimeMillisecond)` method, like so:
 ```java
 speedometer.addNote(yourNote, 5000);
