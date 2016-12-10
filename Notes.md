@@ -1,7 +1,9 @@
 ## Work With Notes
-Note is a small pup up dialog shown on the speedometer for some time and it will removed automatically, it can be text or image, support **Spannable String** and **multi-lines**.
+Note is a small **Popup** dialog shown on the speedometer for some time and it will removed automatically, it can be text or image, support **Spannable String** and **multi-lines**.
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/WorkWithNote.gif" width="40%" />
+
+> recommend to add **padding** to Speedometer when you want to use Notes.
 
 ## Simple Note
 it is very easy, by on line, for **TextNote** : 
