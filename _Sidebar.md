@@ -7,6 +7,8 @@
  * [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-AwesomeSpeedometer).
  * [RaySpeedometer](https://github.com/anastr/SpeedView/wiki/4.-RaySpeedometer).
  * [PointerSpeedometer](https://github.com/anastr/SpeedView/wiki/5.-PointerSpeedometer).
+ * [TubeSpeedometer](https://github.com/anastr/SpeedView/wiki/6.-TubeSpeedometer).
+ * [ImageSpeedometer](https://github.com/anastr/SpeedView/wiki/7.-ImageSpeedometer).
 * [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
 * [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
 * [Methods for all Speedometers](https://github.com/anastr/SpeedView/wiki/Methods-and-Attributes)
