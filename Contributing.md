@@ -5,13 +5,13 @@ before you start, you have to know what you want to do:
  * [improve the Library](#improve-the-Library).
  * [Create New Speedometer](#create-new-speedometer).
 
-### Fix Bugs
+## Fix Bugs
 report abut the bug with explain and Screenshots _if it possible_, and we will discuss about it to solve it as fast as possible.
 
-### improve the Library
+## improve the Library
 add some `methods, classes, interfaces.....` anywhere, **please** Post a _description_ of each new method and variable, use simple english language to explain.
 
-### Create New Speedometer
+## Create New Speedometer
 keep these in your mind when you want to create new Speedometer
 * extends `Speedometer` class.
 * implement abstract methods.
@@ -38,7 +38,7 @@ and `return backgroundBitmap;`.
 _so_, **your CustomSpeedometer class must be like this**:
 ```java
 /**
- * this Library build By Anas Altair, and this Speedometer added by your name.
+ * this Library build By Anas Altair, and this Speedometer added by YOUR_NAME.
  * see it on <a href="https://github.com/anastr/SpeedView">GitHub</a>
  */
 public class CustomSpeedometer extends Speedometer {
