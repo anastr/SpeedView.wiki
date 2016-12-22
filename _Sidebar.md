@@ -13,3 +13,4 @@
 * [Work With Indicators](https://github.com/anastr/SpeedView/wiki/Indicators).
 * [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
 * [Methods for all Speedometers](https://github.com/anastr/SpeedView/wiki/Methods-and-Attributes)
+* [Contributing and issues](https://github.com/anastr/SpeedView/wiki/Contributing)
