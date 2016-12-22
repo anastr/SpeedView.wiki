@@ -10,5 +10,6 @@
  * [TubeSpeedometer](https://github.com/anastr/SpeedView/wiki/6.-TubeSpeedometer).
  * [ImageSpeedometer](https://github.com/anastr/SpeedView/wiki/7.-ImageSpeedometer).
 * [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
+* [Work With Indicators](https://github.com/anastr/SpeedView/wiki/Indicators).
 * [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
 * [Methods for all Speedometers](https://github.com/anastr/SpeedView/wiki/Methods-and-Attributes)
