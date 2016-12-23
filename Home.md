@@ -1,6 +1,9 @@
 Welcome to the SpeedView Library :zap:.
 
-this is open source Library to easily make Speedometer or Gauge for Android.<br>
-`SDK 11+`
+## Contribute & issues
+your notes and contribution is very important to us, before do anything, pleas review the [rules of contribution](https://github.com/anastr/SpeedView/wiki/Contributing) to make useful change.
 
-see [Get Started](https://github.com/anastr/SpeedView/wiki/0.-Get-Started) to start with **SpeedView**.
+always your _opinion_ and **pull request** are welcome, `thank you`.
+
+## start with Library
+see [Get Started](https://github.com/anastr/SpeedView/wiki/0.-Get-Started) to start with **SpeedView**, then you can look at [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage) to have _full control_.
