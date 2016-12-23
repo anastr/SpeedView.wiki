@@ -10,8 +10,11 @@ like so:
         android:layout_height="wrap_content"
         app:indicator="TriangleIndicator" />
 ```
+All indicators: `NoIndicator, NormalIndicator, NormalSmallIndicator, TriangleIndicator, SpindleIndicator, LineIndicator, HalfLineIndicator, QuarterLineIndicator`.
 
 ### in Code
 ```java
 speedometer.setIndicator(Indicator.Indicators.SpindleIndicator);
 ```
+
+> this page still need screenshots.
