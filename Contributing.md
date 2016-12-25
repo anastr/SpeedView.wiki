@@ -112,7 +112,7 @@ public class CustomSpeedometer extends Speedometer {
 ```
 these methods/varibles can help you in your custom Speedometer:
 
-method | description
+method/varible | description
 --- | ---
 getSpeedText() | get correct speed as string to **Draw**.
 getUnit() | get unit string to **Draw**.
@@ -125,7 +125,7 @@ getStartDegree() | start degree where indicator and speedometer start.
 getEndDegree() | the end of speedometer, where indicator and speedometer must stop.
 getLowSpeedOffset() | return [0f, 1f], where `LowSpeedSection` must stop between **startDegree** and **endDegree** [what is this?](https://github.com/anastr/SpeedView/wiki/Usage#control-division-of-the-speedometer).
 getMediumSpeedOffset() | return [0f, 1f], where `MediumSpeedSection` must stop between **startDegree** and **endDegree** [what is this?](https://github.com/anastr/SpeedView/wiki/Usage#control-division-of-the-speedometer).
-drawDefaultMinAndMaxSpeedPosition(canvas) | use this method in `updateBackgroundBitmap()` method if you want to draw **Min** and **Max** speed text in default position.
+drawDefaultMinAndMaxSpeedPosition (canvas) | use this method in `updateBackgroundBitmap()` method if you want to draw **Min** and **Max** speed text in default position.
 speedTextPaint | you must use this paint to draw speed text.
 unitTextPaint | you must use this paint to draw unit text.
 
