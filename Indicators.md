@@ -19,7 +19,7 @@ speedometer.setIndicator(Indicator.Indicators.SpindleIndicator);
 ### All indicators
 indicator Name | Screenshot | indicator Name | Screenshot
 --- | --- | --- | ---
-NoIndicator | | NormalIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalIndicator.png" width="60%" />
-TriangleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/TriangleIndicator.png" width="60%" /> | NormalSmallIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalSmallIndicator.png" width="60%" />
-SpindleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/SpindleIndicator.png" width="60%" /> | LineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/LineIndicator.png" width="60%" />
-HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/HalfLineIndicator.png" width="60%" /> | QuarterLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/QuarterLineIndicator.png" width="60%" />
+NoIndicator | | NormalIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalIndicator.png" width="90%" />
+TriangleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/TriangleIndicator.png" width="60%" /> | NormalSmallIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalSmallIndicator.png" width="90%" />
+SpindleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/SpindleIndicator.png" width="60%" /> | LineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/LineIndicator.png" width="90%" />
+HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/HalfLineIndicator.png" width="60%" /> | QuarterLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/QuarterLineIndicator.png" width="90%" />
