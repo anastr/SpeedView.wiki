@@ -10,11 +10,16 @@ like so:
         android:layout_height="wrap_content"
         app:indicator="TriangleIndicator" />
 ```
-All indicators: `NoIndicator, NormalIndicator, NormalSmallIndicator, TriangleIndicator, SpindleIndicator, LineIndicator, HalfLineIndicator, QuarterLineIndicator`.
 
 ### in Code
 ```java
 speedometer.setIndicator(Indicator.Indicators.SpindleIndicator);
 ```
 
-> this page still need screenshots.
+### All indicators
+indicator Name | Screenshot | indicator Name | Screenshot
+--- | --- | --- | ---
+NoIndicator | | NormalIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalIndicator.png" width="60%" />
+TriangleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/TriangleIndicator.png" width="60%" /> | NormalSmallIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalSmallIndicator.png" width="60%" />
+SpindleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/SpindleIndicator.png" width="60%" /> | LineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/LineIndicator.png" width="60%" />
+HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/HalfLineIndicator.png" width="60%" /> | QuarterLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/QuarterLineIndicator.png" width="60%" />
