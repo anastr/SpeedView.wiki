@@ -21,7 +21,7 @@ keep these in your mind when you want to create new Speedometer
 ```java
    super.setBackgroundCircleColor(Color.TRANSPARENT);
 ```
-* add default indicator at end of `defaultValues()` method (default indicator is `NoIndicator`).
+* add default indicator at first of `defaultValues()` method (default indicator is `NoIndicator`).
 * call `updateBackgroundBitmap();` at end of `onSizeChanged` method.
 * call `drawIndicator(canvas);` inside `onDraw` method.
 * call `drawNotes(canvas);` at end of `onDraw` method.
@@ -59,12 +59,13 @@ public class CustomSpeedometer extends Speedometer {
 
     @Override
     protected void defaultValues() {
+        // you can remove this line if you don't need indicator,
+        // but don't move it down.
+        super.setIndicator(Indicator.Indicators.NormalIndicator);
         // add default values by call super.method like
         // super.setBackgroundCircleColor(Color.TRANSPARENT);
 
         // this is default Indicator, change it to what you want,
-        // you can remove this line, but don't move it up.
-        setIndicator(Indicator.Indicators.NormalIndicator);
     }
 
     @Override
