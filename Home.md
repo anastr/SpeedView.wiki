@@ -1,7 +1,7 @@
 Welcome to the SpeedView Library :zap:.
 
 ## Contribute & issues
-your notes and contribution is very important to us, before do anything, pleas review the [rules of contribution](https://github.com/anastr/SpeedView/wiki/Contributing) to make useful change.
+your notes and contribution is very important to us, before you do anything, please review the [rules of contribution](https://github.com/anastr/SpeedView/wiki/Contributing) to make useful change.
 
 always your _opinion_ and **pull request** are welcome, `thank you`.
 
