@@ -24,4 +24,13 @@ TriangleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/im
 SpindleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/SpindleIndicator.png" width="60%" /> | LineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/LineIndicator.png" width="90%" />
 HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/HalfLineIndicator.png" width="60%" /> | QuarterLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/QuarterLineIndicator.png" width="90%" />
 
+## ImageIndicator
+you can add custom indicator, just add indicator's image to your drawable folder, and use **ImageIndicator** Object.<br>
+to create object you cans use: `new ImageIndicator(Context context, int resource)` eysly, but we Recommend to use `new ImageIndicator(Context context, int resource, int width, int height)` to add custom width and height for indicator.
+```java
+ImageIndicator imageIndicator = new ImageIndicator(getApplicationContext(), R.drawable.image_indicator1);
+
+speedometer.setIndicator(imageIndicator);
+```
+
 look at [Style page](https://github.com/anastr/SpeedView/wiki/Style) to see how you can change the **color** and **width**.
