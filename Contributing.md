@@ -23,17 +23,14 @@ keep these in your mind when you want to create new Speedometer
 ```
 * add default indicator at first of `defaultValues()` method (default indicator is `NoIndicator`).
 * call `updateBackgroundBitmap();` at end of `onSizeChanged` method.
+* call `drawSpeedUnitText(canvas);` inside `onDraw` method.
 * call `drawIndicator(canvas);` inside `onDraw` method.
 * call `drawNotes(canvas);` at end of `onDraw` method.
-* add these lines at first of `updateBackgroundBitmap` method:
+* add this lines at first of `updateBackgroundBitmap` method:
 ```java
-   if (getWidth() == 0 || getHeight() == 0)
-       return null;
-   backgroundBitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
-   Canvas c = new Canvas(backgroundBitmap);
-   c.drawCircle(getWidth()/2f, getHeight()/2f, getWidth()/2f - getPadding(), circleBackPaint);
+   Canvas c = createBackgroundBitmapCanvas();
+   // draw on c canvas all drawing that doesn't change when speed update.
 ```
-and `return backgroundBitmap;`.
 
 _so_, **your CustomSpeedometer class must be like this**:
 ```java
@@ -81,31 +78,31 @@ public class CustomSpeedometer extends Speedometer {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        // don't need to draw backgroundBitmap.
+        // backgroundBitmap is Already painted.
 
+        // you can draw what do you want here.
+
+        // you must call this method to draw speed-unit Text.
+        // this method must call before drawIndicator(canvas) method.
+        drawSpeedUnitText(canvas);
         // you must call this method to draw the indicator.
         // put it wherever you want inside this method.
         drawIndicator(canvas);
 
-        // draw what do you want.
+        // you can draw what do you want here.
 
         // don't remove this line, and don't move up.
         drawNotes(canvas);
     }
 
     @Override
-    protected Bitmap updateBackgroundBitmap() {
+    protected void updateBackgroundBitmap() {
         // don't remove these lines.
-        if (getWidth() == 0 || getHeight() == 0)
-            return null;
-        backgroundBitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(backgroundBitmap);
-        c.drawCircle(getWidth()/2f, getHeight()/2f, getWidth()/2f - getPadding(), circleBackPaint);
+        Canvas c = createBackgroundBitmapCanvas();
 
-        // backgroundBitmap used to contain all drawing that doesn't change with speed change.
-        // draw them in c Canvas here.
-
-        return backgroundBitmap;
+       // you can use this to draw min and max speed Text
+       // at the default position.
+       drawDefMinMaxSpeedPosition(c);
     }
 
     // add your custom methods here.
@@ -117,6 +114,8 @@ method/varible | description
 --- | ---
 getSpeedText() | get correct speed as string to **Draw**.
 getUnit() | get unit string to **Draw**.
+getSize() | return width of SpeedometerRect.
+getSizePa() | return width of SpeedometerRect without padding.
 getWidthPa() | return View width without padding.
 getHeightPa() | return View height without padding.
 isSpeedometerTextRightToLeft() | if `true` you should draw unit string to the left of speed Text.
@@ -126,8 +125,7 @@ getStartDegree() | start degree where indicator and speedometer start.
 getEndDegree() | the end of speedometer, where indicator and speedometer must stop.
 getLowSpeedOffset() | return [0f, 1f], where `LowSpeedSection` must stop between **startDegree** and **endDegree** [what is this?](https://github.com/anastr/SpeedView/wiki/Usage#control-division-of-the-speedometer).
 getMediumSpeedOffset() | return [0f, 1f], where `MediumSpeedSection` must stop between **startDegree** and **endDegree** [what is this?](https://github.com/anastr/SpeedView/wiki/Usage#control-division-of-the-speedometer).
-drawDefaultMinAndMaxSpeedPosition (canvas) | use this method in `updateBackgroundBitmap()` method if you want to draw **Min** and **Max** speed text in default position.
-speedTextPaint | you must use this paint to draw speed text.
+drawDefMinMaxSpeedPosition (canvas) | use this method in `updateBackgroundBitmap()` method if you want to draw **Min** and **Max** speed text in default position.
 unitTextPaint | you must use this paint to draw unit text.
 
 and also : `getSpeedometerWidth()`, `getMarkColor()`, `getIndicatorColor()`, `getCenterCircleColor()`, `getLowSpeedColor()`, `getMediumSpeedColor()`, `getHighSpeedColor()`, `getTextColor()`, `getBackgroundCircleColor()`, `getIndicatorWidth()`.
