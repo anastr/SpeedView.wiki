@@ -47,3 +47,30 @@ if you want to add Right to Left language (like Arabic) just use `app:speedomete
 look at the text in this image:
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/RightToLeft.png" width="30%" />
+
+## Speedometer Modes
+if you want to change indicator's position, or make **semi-circular Gauge** ...., you need to change `speedometerMode`, this image tell you what `speedometerMode` can do:
+
+<img src="https://github.com/anastr/SpeedView/blob/master/images/usage/modes.png" />
+
+change `speedometerMode` in **XML**:
+```xml
+app:speedometerMode="TOP"
+```
+in the **Code**:
+```java
+speedometer.setSpeedometerMode(Speedometer.Mode.TOP_LEFT);
+```
+
+## Speed Text Position
+unit Text always attached to speed Text, you can change position using `speedTextPosition` Attribute, in your **XML**:
+```xml
+app:speedTextPosition="TOP_LEFT"
+```
+in the **Code**:
+```java
+speedometer.setSpeedTextPosition(Speedometer.Position.CENTER);
+```
+this image show you where could put **speed-unit Text**:
+
+<img src="https://github.com/anastr/SpeedView/blob/master/images/usage/speedTextPosition.png" width="60%" />
