@@ -1,14 +1,15 @@
 # Work with Indicators
-from version `1.1.2` you can change the indicator, or remove it for All Speedometers.
+since version `1.1.2` you can change the indicator, or remove it for All Speedometers.
+> just for Speedometer family.
 
 ### in XML
-add app:indicator="" attribute _(enum value)_ to your speedometer to change the indicator.
+add `app:sv_indicator=""` attribute _(enum value)_ to your speedometer to change the indicator.
 like so:
 ```xml
 <com.github.anastr.speedviewlib.SpeedView
         android:layout_width="300dp"
         android:layout_height="wrap_content"
-        app:indicator="TriangleIndicator" />
+        app:sv_indicator="TriangleIndicator" />
 ```
 
 ### in Code
@@ -26,6 +27,10 @@ HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/im
 
 ## ImageIndicator
 you can add custom indicator, just add indicator's image to your drawable folder, and use **ImageIndicator** Object.<br>
+must set the center of indicator in the center of image, and the indicator towards the top,just like this one:
+
+![image indicator](https://github.com/anastr/SpeedView/blob/master/app/src/main/res/drawable/image_indicator1.png)
+
 to create object you cans use: `new ImageIndicator(Context context, int resource)` eysly, but we Recommend to use `new ImageIndicator(Context context, int resource, int width, int height)` to add custom width and height for indicator.
 ```java
 ImageIndicator imageIndicator = new ImageIndicator(getApplicationContext(), R.drawable.image_indicator1);
