@@ -17,11 +17,21 @@ keep these in your mind when you want to create new Speedometer
 * implement abstract methods.
 * Override `onSizeChanged(int w, int h, int oldW, int oldH)` method.
 * Override `onDraw(Canvas canvas)` method.
-* add default values in `defaultValues()` method by call super for each, like so:
+* add default Gauge values in `defaultValues()` method by call super for each, like so:
 ```java
    super.setBackgroundCircleColor(Color.TRANSPARENT);
 ```
-* add default indicator at first of `defaultValues()` method (default indicator is `NoIndicator`).
+* add default Speedometer values in `getSpeedometerDefault()` method, like so:
+```java
+   SpeedometerDefault speedometerDefault = new SpeedometerDefault();
+   // default indicator is NoIndicator.
+   speedometerDefault.indicator = new TriangleIndicator(getContext())
+          .setIndicatorWidth(dpTOpx(25f))
+          .setIndicatorColor(Color.parseColor("#00e6e6"));
+   speedometerDefault.speedometerWidth = dpTOpx(40);
+   ...
+   return speedometerDefault;
+```
 * call `updateBackgroundBitmap();` at end of `onSizeChanged` method.
 * call `drawSpeedUnitText(canvas);` inside `onDraw` method.
 * call `drawIndicator(canvas);` inside `onDraw` method.
@@ -56,13 +66,15 @@ public class CustomSpeedometer extends Speedometer {
 
     @Override
     protected void defaultValues() {
-        // you can remove this line if you don't need indicator,
-        // but don't move it down.
-        super.setIndicator(Indicator.Indicators.NormalIndicator);
         // add default values by call super.method like
         // super.setBackgroundCircleColor(Color.TRANSPARENT);
 
         // this is default Indicator, change it to what you want,
+    }
+
+    @Override
+    protected SpeedometerDefault getSpeedometerDefault() {
+        return new SpeedometerDefault();
     }
 
     @Override
