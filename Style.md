@@ -5,6 +5,8 @@ Here are some attributes "in `XML`" to style gauges and speedometers _(All of th
 * `sv_speedTextFormat` to make Correct speed shown as _INTEGER or FLOAT_.
 * `sv_unit` to change unit Text.
 * `sv_unitUnderSpeedText` to make **unit Text** under **speed Text**.
+ * true : <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/unitUnderSpeedText.png" />
+ * false : <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/unitSideSpeedText.png" />
 * `sv_unitSpeedInterval` space between **unit Text** and **speed Text**.
 * `sv_speedTextTypeface` change **speed-unit Text's** font, (_put font's file path in assets_).
 * `sv_textTypeface` change **Text's** font, (_put font's file path in assets_).
