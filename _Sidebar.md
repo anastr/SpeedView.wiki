@@ -9,6 +9,8 @@
  * [PointerSpeedometer](https://github.com/anastr/SpeedView/wiki/5.-PointerSpeedometer).
  * [TubeSpeedometer](https://github.com/anastr/SpeedView/wiki/6.-TubeSpeedometer).
  * [ImageSpeedometer](https://github.com/anastr/SpeedView/wiki/7.-ImageSpeedometer).
+ * [ProgressiveGauge](https://github.com/anastr/SpeedView/wiki/8.-ProgressiveGauge).
+ * [ImageLinearGauge](https://github.com/anastr/SpeedView/wiki/9.-ImageLinearGauge).
 * [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
 * [Work With Indicators](https://github.com/anastr/SpeedView/wiki/Indicators).
 * [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
