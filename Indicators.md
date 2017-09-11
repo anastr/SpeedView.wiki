@@ -24,6 +24,7 @@ NoIndicator | | NormalIndicator | <img src="https://github.com/anastr/SpeedView/
 TriangleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/TriangleIndicator.png" width="60%" /> | NormalSmallIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NormalSmallIndicator.png" width="90%" />
 SpindleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/SpindleIndicator.png" width="60%" /> | LineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/LineIndicator.png" width="90%" />
 HalfLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/HalfLineIndicator.png" width="60%" /> | QuarterLineIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/QuarterLineIndicator.png" width="90%" />
+KiteIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/KiteIndicator.png" width="60%" /> | NeedleIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/indicators/NeedleIndicator.png" width="90%" />
 
 ## ImageIndicator
 you can add custom indicator, just add indicator's image to your drawable folder, and use **ImageIndicator** Object.<br>
