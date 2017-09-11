@@ -103,6 +103,29 @@ speedometer.setTickNumber(10);
 ```
 
 by defult, [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-AwesomeSpeedometer) has **TickNumber = 9**.
+
+### Custom Tick Label
+you can add simple label to each tick in your speedometer, just use `OnPrintTickLabel` interface.
+for Example: we want to change tick `1000` to `1 km`.
+```java
+speedometer.setOnPrintTickLabel(new OnPrintTickLabel() {
+    @Override
+    public String getTickLabel(int tickPosition, int tick) {
+        if(tick >= 1000)
+            return String.format(Locale.getDefault(), "%.1f Km", tick / 1000f);
+        return String.format(Locale.getDefault(), "%d M", tick);
+    }
+});
+```
+this will draw `n M` before `1000` value, and `n Km` when `value>=1000`.
+
+### Custom Ticks
+you can add custom ticks at custom speed value, like so:
+```java
+speedometer.setTicks(0, 10, 45, 100, ...);
+```
+_Be Careful_, custom ticks will be removed if you change [Start and End Degree](#start-and-end-degree).
+
 ### tickPadding
 
 if you don't like its position you can change padding value easily using `sv_tickPadding="10dp"`, 
