@@ -21,16 +21,10 @@ keep these in your mind when you want to create new Speedometer
 ```java
    super.setBackgroundCircleColor(Color.TRANSPARENT);
 ```
-* add default Speedometer values in `getSpeedometerDefault()` method, like so:
+* add default Speedometer values in `defaultSpeedometerValues()` method by call super for each, like so:
 ```java
-   SpeedometerDefault speedometerDefault = new SpeedometerDefault();
-   // default indicator is NoIndicator.
-   speedometerDefault.indicator = new TriangleIndicator(getContext())
-          .setIndicatorWidth(dpTOpx(25f))
-          .setIndicatorColor(Color.parseColor("#00e6e6"));
-   speedometerDefault.speedometerWidth = dpTOpx(40);
-   ...
-   return speedometerDefault;
+   super.setSpeedometerColor(Color.RED);
+   super.setSpeedometerWidth(dpTOpx(40f));
 ```
 * call `updateBackgroundBitmap();` at end of `onSizeChanged` method.
 * call `drawSpeedUnitText(canvas);` inside `onDraw` method.
@@ -66,15 +60,19 @@ public class CustomSpeedometer extends Speedometer {
 
     @Override
     protected void defaultValues() {
-        // add default values by call super.method like
+        // add default Gauge's values by call super.method like
         // super.setBackgroundCircleColor(Color.TRANSPARENT);
-
-        // this is default Indicator, change it to what you want,
     }
 
     @Override
-    protected SpeedometerDefault getSpeedometerDefault() {
-        return new SpeedometerDefault();
+    protected void defaultSpeedometerValues() {
+        // add default Speedometer's values by call super.method like
+        // super.setStartEndDegree(135, 135 + 320);
+
+        // by default there is No Indicator, add indicator by:
+        // super.setIndicator(new TriangleIndicator(getContext())
+        //        .setIndicatorWidth(dpTOpx(25f))
+        //        .setIndicatorColor(0xff00e6e6));
     }
 
     @Override
