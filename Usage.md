@@ -79,6 +79,15 @@ in the **Code**:
 speedometer.setSpeedometerMode(Speedometer.Mode.TOP_LEFT);
 ```
 
+# Light Effect
+since v1.2.0, you can add light effect behind the indicator like this:
+
+<img src="https://github.com/anastr/SpeedView/blob/master/images/usage/LightEffect.gif" width="30%" />
+
+if you like to use this effect just use `sv_withIndicatorLight="true"` and you can customize its color `sv_indicatorLightColor="#BB0000FF"` _or in your code by its methods_.
+
+> for **Light Effect Color** add some transparent to make the effect as light (recommend #BB in hex).
+
 # Ticks
 just like [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-AwesomeSpeedometer), **since V 1.1.5** you can add labels at each tick points.
 
@@ -110,10 +119,11 @@ for Example: we want to change tick `1000` to `1 km`.
 ```java
 speedometer.setOnPrintTickLabel(new OnPrintTickLabel() {
     @Override
-    public String getTickLabel(int tickPosition, int tick) {
+    public CharSequence getTickLabel(int tickPosition, int tick) {
         if(tick >= 1000)
             return String.format(Locale.getDefault(), "%.1f Km", tick / 1000f);
-        return String.format(Locale.getDefault(), "%d M", tick);
+        return null; //null means draw default tick label.
+        // also you can return SpannableString to change color, textSize, lines...
     }
 });
 ```
