@@ -3,6 +3,7 @@ Here are some attributes "in `XML`" to style gauges and speedometers _(All of th
 
 ## for All Gauges
 * `sv_speedTextFormat` to make Current speed shown as _INTEGER or FLOAT_.
+* `sv_tickTextFormat` to make ticks shown as _INTEGER or FLOAT_.
 * `sv_unit` to change unit Text.
 * `sv_unitUnderSpeedText` to make **unit Text** under **speed Text**.
   * true : <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/unitUnderSpeedText.png" />
@@ -34,6 +35,8 @@ Here are some attributes "in `XML`" to style gauges and speedometers _(All of th
 * `sv_startDegree`&`sv_endDegree` the start of sections, look at [Start and End Degree](https://github.com/anastr/SpeedView/wiki/Usage#start-and-end-degree).
 * `sv_indicator` to change [indicator shape](https://github.com/anastr/SpeedView/wiki/Indicators).
 * `sv_indicatorWidth` the width of [indicator](https://github.com/anastr/SpeedView/wiki/Indicators).
+* `sv_withIndicatorLight` to add [Light Effect](https://github.com/anastr/SpeedView/wiki/Usage#light-effect) to the indicator.
+* `sv_indicatorLightColor` to change lightEffect's color.
 * `sv_speedometerMode` Change the overall shape, [see how it work](https://github.com/anastr/SpeedView/wiki/Usage#speedometer-modes).
 * `sv_cutPadding` fix indicator cutting when change speedometerMod.
 * `sv_tickNumber` add **[Ticks](https://github.com/anastr/SpeedView/wiki/Usage#ticks)**.
