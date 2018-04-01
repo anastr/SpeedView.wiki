@@ -98,12 +98,12 @@ simply, you must specify the number of _ticks_ and the library will calculate it
 in **XML** use `sv_tickNumber` attribute like this:
 
 ```xml
-<com.github.anastr.speedviewlib.SpeedView``
-        ``android:id="@+id/speedometer"``
-        ``android:layout_width="250dp"``
-        ``android:layout_height="wrap_content"``
-        ``android:layout_gravity="center_horizontal"``
-        ``app:sv_tickNumber="6"/>
+<com.github.anastr.speedviewlib.SpeedView
+        android:id="@+id/speedometer"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        app:sv_tickNumber="6"/>
 ```
 
 in your **Code**:
