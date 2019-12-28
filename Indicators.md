@@ -28,7 +28,7 @@ KiteIndicator | <img src="https://github.com/anastr/SpeedView/blob/master/images
 
 ## Width and Color
 indicator is Observable by its Speedometer, so.. one indicator must be added to one speedometer.\
-and so, to change width or color you can call immediately `speedometer.indicator.width = 20f` or `speedometer.indicator.color = Color.Blue` without tack care of invalidate the SpeedView, because it's observing any change to indicator and do auto invalidate.\
+and so, to change width or color you can call immediately `speedometer.indicator.width = 20f` or `speedometer.indicator.color = Color.BLUE` without tack care of invalidate the SpeedView, because it's observing any change to indicator and do auto invalidate.\
 also you can change width and color in **XML**:
 ```xml
 sv_indicatorColor=""
