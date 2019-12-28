@@ -1,5 +1,5 @@
 # support Right to Left
-if you want to add Right to Left language (like Arabic) just use `app:sv_textRightToLeft="true"` attribute in **XML**, and `setSpeedometerTextRightToLeft(true)` method in **code**.<br>
+if you want to add Right to Left language (like Arabic) just use `app:sv_textRightToLeft="true"` attribute in **XML**, and `speedometerTextRightToLeft = true` in **code**.\
 look at the text in this image:
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/RightToLeft.png" width="30%" />
@@ -10,58 +10,81 @@ unit Text always attached to speed Text, you can change position using `sv_speed
 app:sv_speedTextPosition="TOP_LEFT"
 ```
 in the **Code**:
-```java
-speedometer.setSpeedTextPosition(Speedometer.Position.CENTER);
+```kotlin
+speedometer.speedTextPosition = Gauge.Position.CENTER
 ```
 this image show you where could put **speed-unit Text**:
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/speedTextPosition.png" width="60%" />
 
+also you can use `sv_unitUnderSpeedText="true"`.
+
 # Start and End Degree
 > just for Speedometer family.
 
-you can change the default start degree `135` and End Degree `405` easily.<br>
+you can change the default start degree `135` and End Degree `405` easily.\
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/StartEndDegree.png" width="60%" />
 
 in **XML** use `app:sv_startDegree` and `app:sv_endDegree` attributes : 
 ```xml
-<com.github.anastr.speedviewlib.SpeedView
-        android:id="@+id/speedView"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        app:sv_startDegree="180"
-        app:sv_endDegree="360" />
+app:sv_startDegree="180"
+app:sv_endDegree="360"
 ```
 
 in **code** use `setStartDegree(int)` and `setEndDegree(int)` methods : 
-```java
-speedView.setStartDegree(180);
-speedView.setEndDegree(270);
+```kotlin
+speedometer.setStartDegree(180)
+speedometer.setEndDegree(270)
 ```
 
 # Control division of the speedometer
 > just for Speedometer family.
 
-now you can change the long of lowSpeed and mediumSpeed segments.<br>
+since version `1.5.0` you can add any number of sections, whenever you want, fully customized.
 
 <img src="https://github.com/anastr/SpeedView/blob/master/images/usage/LowMediumPercent.png" width="60%" />
 
-in **XML** use `sv_lowSpeedPercent` and `sv_mediumSpeedPercent` attributes : 
-```xml
-<com.github.anastr.speedviewlib.SpeedView
-        android:id="@+id/speedView"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        app:sv_lowSpeedPercent="50"
-        app:sv_mediumSpeedPercent="75" />
-```
+lets start with easy way to add 5 sections equal to each others:
+```kotlin
+speedometer1.makeSections(5)
+// this is very simple way to add sections,
+// if your speedometer has 0-100 speed rage
+// that means every section has '20' speed-unit in space.
 
-in **code** use `setLowSpeedPercent(int)` and `setMediumSpeedPercent(int)` methods : 
-```java
-speedView.setLowSpeedPercent(25);
-speedView.setMediumSpeedPercent(75);
+// you still need some colors to see your sections:
+speedometer1.sections[0].color = Color.GREEN
+speedometer1.sections[1].color = Color.BLUE
+speedometer1.sections[2].color = Color.RED
+...
 ```
+to get all sections call `speedometer.sections`\
+`sections` is an array of Section that hold all your sections, it is **read-only** don't try to add new section to the list immediately by call ~~`speedometer.sections.add(Section(..))`~~.\
+to add new section to existing sections, use this:
+```kotlin
+val myNewSection = Section(.7f, Color.BLUE)
+speedometer1.addSections(myNewSection)
+```
+first we create with its constructor, 1st parameter is `speedOffset` it must be between [0-1] it means [0% to 100%].\
+in our example `.7f` means 70%, _you can call `Section(70f/100f, Color.BLUE)`_ anyway.\
+
+lets have an example to have a speedometer with sections 10%, 40%, 75%, 90% and we don't need any section between 90%->100%.
+```kotlin
+// first remove all old sections.
+speedometer2.clearSections()
+speedometer2.addSections(Section(.1f, Color.LTGRAY)
+        , Section(.4f, Color.YELLOW)
+        , Section(.75f, Color.BLUE)
+        , Section(.9f, Color.RED))
+// be aware, we didn't add Section(1f, ..) because we need it empty.
+```
+when you add a new section "50%" to the last example, sections list will be resorted by `speedOffset`:
+```kotlin
+speedometer2.addSection(Section(.5f, Color.YELLOW))
+// our sections list will be [10%, 40%, 50%, 75%, 90%].
+```
+to remove spacial section call `speedometer.removeSection(section)`.\
+you can get a callback when indicator move to new section with [OnSectionChangeListener](https://github.com/anastr/SpeedView/wiki/0.-Get-Started#speed-listener).
 
 # Speedometer Modes
 > just for Speedometer family.
@@ -75,8 +98,8 @@ change `speedometerMode` in **XML**:
 app:sv_speedometerMode="TOP"
 ```
 in the **Code**:
-```java
-speedometer.setSpeedometerMode(Speedometer.Mode.TOP_LEFT);
+```kotlin
+speedometer.speedometerMode = Speedometer.Mode.TOP_LEFT
 ```
 
 # Light Effect
@@ -107,8 +130,8 @@ in **XML** use `sv_tickNumber` attribute like this:
 ```
 
 in your **Code**:
-```java
-speedometer.setTickNumber(10);
+```kotlin
+speedometer.tickNumber = 10
 ```
 
 by defult, [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-AwesomeSpeedometer) has **TickNumber = 9**.
@@ -116,28 +139,26 @@ by defult, [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-Awes
 ### Custom Tick Label
 you can add simple label to each tick in your speedometer, just use `OnPrintTickLabel` interface.
 for Example: we want to change tick `1000` to `1 km`.
-```java
-speedometer.setOnPrintTickLabel(new OnPrintTickLabel() {
-    @Override
-    public CharSequence getTickLabel(int tickPosition, int tick) {
-        if(tick >= 1000)
-            return String.format(Locale.getDefault(), "%.1f Km", tick / 1000f);
-        return null; //null means draw default tick label.
+```kotlin
+speedometer.onPrintTickLabel = object : OnPrintTickLabel {
+    fun getTickLabel(tickPosition: Int, tick: Int): CharSequence? {
+        return if (tick >= 1000) String.format(Locale.getDefault(), "%.1f Km", tick / 1000f) else null
+        // null means draw default tick label.
         // also you can return SpannableString to change color, textSize, lines...
     }
-});
+}
 ```
 this will draw `n M` before `1000` value, and `n Km` when `value>=1000`.
 
 ### Custom Ticks
 you can add custom ticks at custom speed value, like so:
-```java
-speedometer.setTicks(0, 10, 45, 100, ...);
+```kotlin
+speedometer.setTicks(0, 10, 45, 100, ...)
 ```
 _Be Careful_, custom ticks will be removed if you change [Start and End Degree](#start-and-end-degree).
 
 ### tickPadding
 
 if you don't like its position you can change padding value easily using `sv_tickPadding="10dp"`, 
-or `speedometer.setTickPadding(15);` in **java code**.
+or `speedometer.tickPadding = 15` in **code**.
 > We recommended to leave it at default value.
