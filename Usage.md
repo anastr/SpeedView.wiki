@@ -65,10 +65,10 @@ to add new section to existing sections, use this:
 val myNewSection = Section(.7f, Color.BLUE)
 speedometer1.addSections(myNewSection)
 ```
-first we create with its constructor, 1st parameter is `speedOffset` it must be between [0-1] it means [0% to 100%].\
+first we create **Section** with its constructor, 1st parameter is `speedOffset` it must be between [0-1] it means [0% to 100%].\
 in our example `.7f` means 70%, _you can call `Section(70f/100f, Color.BLUE)`_ anyway.\
 
-lets have an example to have a speedometer with sections 10%, 40%, 75%, 90% and we don't need any section between 90%->100%.
+lets have an example to have a speedometer with sections [10%, 40%, 75%, 90%] and we don't need any section between 90%->100%.
 ```kotlin
 // first remove all old sections.
 speedometer2.clearSections()
@@ -83,11 +83,11 @@ when you add a new section "50%" to the last example, sections list will be reso
 speedometer2.addSection(Section(.5f, Color.YELLOW))
 // our sections list will be [10%, 40%, 50%, 75%, 90%].
 ```
-to remove spacial section call `speedometer.removeSection(section)`.\
+to remove particular section call `speedometer.removeSection(section)`.\
 you can get a callback when indicator move to new section with [OnSectionChangeListener](https://github.com/anastr/SpeedView/wiki/0.-Get-Started#speed-listener).\
 
 ### Observable Section
-when you want to change the color or speedOffset to a specific section, you can immediately call `speedometer.sections[0].color =..` without tack care of invalidate the SpeedView, because it's observing any change to sections and do auto invalidate.\
+when you want to change the color or speedOffset to a particular section, you can immediately call `speedometer.sections[0].color =..` without tack care of invalidate the SpeedView, because it's observing any change to sections and do auto invalidate.\
 and for that reason, you mustn't add one section to two speedometers.
 
 # Speedometer Modes
