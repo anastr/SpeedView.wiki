@@ -84,7 +84,11 @@ speedometer2.addSection(Section(.5f, Color.YELLOW))
 // our sections list will be [10%, 40%, 50%, 75%, 90%].
 ```
 to remove spacial section call `speedometer.removeSection(section)`.\
-you can get a callback when indicator move to new section with [OnSectionChangeListener](https://github.com/anastr/SpeedView/wiki/0.-Get-Started#speed-listener).
+you can get a callback when indicator move to new section with [OnSectionChangeListener](https://github.com/anastr/SpeedView/wiki/0.-Get-Started#speed-listener).\
+
+### Observable Section
+when you want to change the color or speedOffset to a specific section, you can immediately call `speedometer1.sections[0].color =..` without tack care of invalidate the SpeedView, because it's observing any change to sections and do auto invalidate.\
+and for that reason, you mustn't add one section to two speedometers.
 
 # Speedometer Modes
 > just for Speedometer family.
