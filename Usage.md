@@ -47,41 +47,43 @@ since version `1.5.0` you can add any number of sections, whenever you want, ful
 
 lets start with easy way to add 5 sections equal to each others:
 ```kotlin
-speedometer1.makeSections(5)
+speedometer1.makeSections(5, Color.CYAN, Section.Style.SQUARE)
 // this is very simple way to add sections,
 // if your speedometer has 0-100 speed rage
 // that means every section has '20' speed-unit in space.
 
-// you still need some colors to see your sections:
+// you can change colors to every:
 speedometer1.sections[0].color = Color.GREEN
 speedometer1.sections[1].color = Color.BLUE
 speedometer1.sections[2].color = Color.RED
 ...
 ```
+here you noticed that we add `Section.Style.SQUARE` style to our section,
+there is also `Section.Style.ROUND` style, try it yourself.
+
 to get all sections call `speedometer.sections`\
 `sections` is an array of Section that hold all your sections, it is **read-only** don't try to add new section to the list immediately by call ~~`speedometer.sections.add(Section(..))`~~.\
 to add new section to existing sections, use this:
 ```kotlin
-val myNewSection = Section(.7f, Color.BLUE)
-speedometer1.addSections(myNewSection)
+// .9f(90%) start of the section.
+// 1f(100%) ends of the section. 
+val myNewSection = Section(.9f, 1f, Color.BLUE, speedometer2.speedometerWidth, Section.Style.ROUND)
+speedometer2.addSections(myNewSection)
 ```
-first we create **Section** with its constructor, 1st parameter is `speedOffset` it must be between [0-1] it means [0% to 100%].\
-in our example `.7f` means 70%, _you can call `Section(70f/100f, Color.BLUE)`_ anyway.\
+first we create **Section** with its constructor, 1st parameter is `startOffset` it must be between [0-1] it means [0% to 100%], in our example 90%, 2nd parameter is `endOffset`.\
+then the color, and section width, finaly section style.
+be careful, if there is any section in `speedometer2` exists between [(90%)->(100%)] you will have `IllegalArgumentException` cause of the conflict between tow sections.
+
 
 lets have an example to have a speedometer with sections [10%, 40%, 75%, 90%] and we don't need any section between 90%->100%.
 ```kotlin
 // first remove all old sections.
-speedometer2.clearSections()
-speedometer2.addSections(Section(.1f, Color.LTGRAY)
-        , Section(.4f, Color.YELLOW)
-        , Section(.75f, Color.BLUE)
-        , Section(.9f, Color.RED))
-// be aware, we didn't add Section(1f, ..) because we need it empty.
-```
-when you add a new section "50%" to the last example, sections list will be resorted by `speedOffset`:
-```kotlin
-speedometer2.addSection(Section(.5f, Color.YELLOW))
-// our sections list will be [10%, 40%, 50%, 75%, 90%].
+speedometer3.clearSections()
+speedometer3.addSections(Section(0f, .1f, Color.LTGRAY)
+        , Section(.1f, .4f, Color.YELLOW)
+        , Section(.4f, .75f, Color.BLUE)
+        , Section(.75f, .9f, Color.RED))
+// be aware, we didn't add Section(.9f, 1f, ..) because we need it empty.
 ```
 to remove particular section call `speedometer.removeSection(section)`.\
 you can get a callback when indicator move to new section with [OnSectionChangeListener](https://github.com/anastr/SpeedView/wiki/0.-Get-Started#speed-listener).\
@@ -144,12 +146,13 @@ by defult, [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-Awes
 you can add simple label to each tick in your speedometer, just use `OnPrintTickLabel` interface.
 for Example: we want to change tick `1000` to `1 km`.
 ```kotlin
-speedometer.onPrintTickLabel = object : OnPrintTickLabel {
-    fun getTickLabel(tickPosition: Int, tick: Int): CharSequence? {
-        return if (tick >= 1000) String.format(Locale.getDefault(), "%.1f Km", tick / 1000f) else null
-        // null means draw default tick label.
-        // also you can return SpannableString to change color, textSize, lines...
-    }
+speedometer.onPrintTickLabel = { tickPosition: Int, tick: Float ->
+    if (tick >= 1000)
+        String.format(Locale.getDefault(), "%.1f Km", tick / 1000f)
+    else
+        null
+    // null means draw default tick label.
+    // also you can return SpannableString to change color, textSize, lines...
 }
 ```
 this will draw `n M` before `1000` value, and `n Km` when `value>=1000`.
