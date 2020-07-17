@@ -2,6 +2,11 @@
 
 ***
 * [Get Started](https://github.com/anastr/SpeedView/wiki/0.-Get-Started).
+* [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
+* [Work With Indicators](https://github.com/anastr/SpeedView/wiki/Indicators).
+* [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
+* [Style](https://github.com/anastr/SpeedView/wiki/Style).
+* [Contributing and issues](https://github.com/anastr/SpeedView/wiki/Contributing).
 * **Speedometers :**
   * [SpeedView](https://github.com/anastr/SpeedView/wiki/1.-SpeedView).
   * [DeluxeSpeedView](https://github.com/anastr/SpeedView/wiki/2.-DeluxeSpeedView).
@@ -12,8 +17,4 @@
   * [ImageSpeedometer](https://github.com/anastr/SpeedView/wiki/7.-ImageSpeedometer).
   * [ProgressiveGauge](https://github.com/anastr/SpeedView/wiki/8.-ProgressiveGauge).
   * [ImageLinearGauge](https://github.com/anastr/SpeedView/wiki/9.-ImageLinearGauge).
-* [Advanced Usage](https://github.com/anastr/SpeedView/wiki/Usage).
-* [Work With Indicators](https://github.com/anastr/SpeedView/wiki/Indicators).
-* [Work With Notes](https://github.com/anastr/SpeedView/wiki/Notes).
-* [Style](https://github.com/anastr/SpeedView/wiki/Style).
-* [Contributing and issues](https://github.com/anastr/SpeedView/wiki/Contributing)
+* [Support and Donations](https://github.com/anastr/SpeedView#donations)
