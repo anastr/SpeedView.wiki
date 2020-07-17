@@ -1,2 +1,1 @@
-if you have any _idea, image, template_ please **open new issue** and give me the image , and i well try to add it to the Library, **it must be possible to drawn**, and for new updates follow me on 
-[![Twitter](https://img.shields.io/badge/Twitter-@AnasAltairDent-blue.svg?style=flat)](http://twitter.com/AnasAltairDent).
+if you have any _idea, image, template_ please **open new issue** and give me the image , and i well try to add it to the Library, **it must be possible to drawn**, if you like this library you can **[support it](https://github.com/anastr/SpeedView#donations)**.
