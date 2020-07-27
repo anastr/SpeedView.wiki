@@ -47,7 +47,7 @@ since version `1.5.0` you can add any number of sections, whenever you want, ful
 
 lets start with easy way to add 5 sections equal to each others:
 ```kotlin
-speedometer1.makeSections(5, Color.CYAN, Section.Style.SQUARE)
+speedometer1.makeSections(5, Color.CYAN, Style.BUTT)
 // this is very simple way to add sections,
 // if your speedometer has 0-100 speed rage
 // that means every section has '20' speed-unit in space.
@@ -58,8 +58,8 @@ speedometer1.sections[1].color = Color.BLUE
 speedometer1.sections[2].color = Color.RED
 ...
 ```
-here you noticed that we add `Section.Style.SQUARE` style to our section,
-there is also `Section.Style.ROUND` style, try it yourself.
+here you noticed that we add `Style.BUTT` style to our section,
+there is also `Style.ROUND` style, try it yourself.
 
 to get all sections call `speedometer.sections`\
 `sections` is an array of Section that hold all your sections, it is **read-only** don't try to add new section to the list immediately by call ~~`speedometer.sections.add(Section(..))`~~.\
@@ -67,7 +67,7 @@ to add new section to existing sections, use this:
 ```kotlin
 // .9f(90%) start of the section.
 // 1f(100%) ends of the section. 
-val myNewSection = Section(.9f, 1f, Color.BLUE, speedometer2.speedometerWidth, Section.Style.ROUND)
+val myNewSection = Section(.9f, 1f, Color.BLUE, speedometer2.speedometerWidth, Style.ROUND)
 speedometer2.addSections(myNewSection)
 ```
 first we create **Section** with its constructor, 1st parameter is `startOffset` it must be between [0-1] it means [0% to 100%], in our example 90%, 2nd parameter is `endOffset`.\
@@ -142,6 +142,16 @@ speedometer.tickNumber = 10
 
 by defult, [AwesomeSpeedometer](https://github.com/anastr/SpeedView/wiki/3.-AwesomeSpeedometer) has **TickNumber = 9**.
 
+### Custom Ticks
+you can add custom ticks at custom speed value, like so:
+```kotlin
+//                              0%   25%   50%  75%  100%
+speedometer.ticks = arrayListOf(0f, .25f, .5f, .75f, 1f)
+```
+`ticks` expect a list of offset points in range `[0f-1f]`.\
+if your min-max speed is 0-100 and you want custom tick at 50 simply add `.5f` to `ticks`.\
+you don't have to add them in order, for Ex `(0f, .7f, .5f, .8f)` is fine.
+
 ### Custom Tick Label
 you can add simple label to each tick in your speedometer, just use `OnPrintTickLabel` interface.
 for Example: we want to change tick `1000` to `1 km`.
@@ -156,13 +166,6 @@ speedometer.onPrintTickLabel = { tickPosition: Int, tick: Float ->
 }
 ```
 this will draw `n M` before `1000` value, and `n Km` when `value>=1000`.
-
-### Custom Ticks
-you can add custom ticks at custom speed value, like so:
-```kotlin
-speedometer.setTicks(0, 10, 45, 100, ...)
-```
-_Be Careful_, custom ticks will be removed if you change [Start and End Degree](#start-and-end-degree).
 
 ### tickPadding
 
